@@ -39,8 +39,15 @@ class DemoOperationalSeeder extends Seeder
 
         $pkgReguler = ServicePackage::where('slug', 'paket-reguler')->first();
         $pkgPremium = ServicePackage::where('slug', 'paket-premium')->first();
+        $srvMotor = Service::where('slug', 'cuci-motor-besar')->first();
         $addonSemirBan = ServiceAddon::where('name', 'LIKE', '%Semir Ban%')->first();
         $addonMesin = ServiceAddon::where('name', 'LIKE', '%Mesin%')->first();
+
+        if (! $cust1 || ! $cust2 || ! $cust3 || ! $vehFortuner || ! $vehBrio || ! $vehNmax || ! $vehAvanza || ! $washerBudi || ! $washerAgus || ! $cashier || ! $pkgReguler || ! $pkgPremium || ! $srvMotor) {
+            $this->command?->warn('DemoOperationalSeeder dilewati karena akun pelanggan/staff demo tidak tersedia.');
+
+            return;
+        }
 
         // 1. ANTREAN AKTIF 1: Brio (Siti Rahma) -> SEDANG DICUCI (WASHING) di Bay 1 oleh Budi
         $booking1 = Booking::updateOrCreate(
@@ -107,7 +114,6 @@ class DemoOperationalSeeder extends Seeder
         );
 
         // 3. ANTREAN AKTIF 3: NMAX (Siti Rahma) -> FINISHING di Bay 2 oleh Agus
-        $srvMotor = Service::where('slug', 'cuci-motor-besar')->first();
         $booking3 = Booking::updateOrCreate(
             ['booking_code' => 'WF-' . date('Ymd') . '-0003'],
             [

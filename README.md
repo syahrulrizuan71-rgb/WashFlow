@@ -13,7 +13,7 @@
 ### Sisi Publik & Pelanggan (Landing Page & `role: customer`)
 - **Landing Page Publik & Booking Online:** Halaman utama *single-page* yang responsif di desktop dan smartphone, menampilkan katalog paket mobil (*Paket Reguler*, *Paket Premium*, *Paket Super Clean*), layanan cuci motor & satuan, daftar add-ons, tabel tarif & *surcharge* kategori kendaraan, serta formulir reservasi daring dengan kalkulator estimasi harga & durasi otomatis (`/api/calculate-estimate`).
 - **Live Tracking Antrean Real-Time (`/api/tracking-status`):** Pelanggan dapat melacak progres pencucian kendaraan secara langsung menggunakan plat nomor (dengan maupun tanpa spasi), kode booking (`WF-...`), atau nomor antrean melalui 7 tahap status (`BOOKED` → `WAITING` → `CALLED` → `WASHING` → `FINISHING` → `COMPLETED` → `PAID`) lengkap dengan pembaruan otomatis (*polling*).
-- **Portal Member (`role: customer`):** Dashboard pelanggan untuk memantau status cucian aktif secara *live*, mengelola garasi kendaraan, melihat riwayat booking, memantau sisa kuota membership digital, melihat progres stamp loyalitas, serta mengunduh/melihat struk transaksi.
+- **Portal Member (opsional untuk akun terdaftar):** Dashboard pelanggan untuk memantau status cucian aktif secara *live*, mengelola garasi kendaraan, melihat riwayat booking, memantau sisa kuota membership digital, melihat progres stamp loyalitas, serta mengunduh/melihat struk transaksi.
 
 ### Sisi Operasional & Manajemen (`role: admin`, `cashier`, `washer`, `owner`)
 - **Dashboard Adaptif Multi-Role:** Tampilan dashboard menyesuaikan hak akses pengguna secara otomatis — ringkasan KPI & grafik omset 7 hari (**Admin**), antrean siap bayar & kasir (**Kasir**), papan tugas lapangan (**Petugas Cuci**), serta analisis omset & performa periode (**Owner**).
@@ -88,33 +88,24 @@
    npm run build
    php artisan serve
    ```
-   Buka `http://127.0.0.1:8000` di browser (atau akses `/login` untuk masuk ke Dashboard / Portal Member).
+   Buka `http://127.0.0.1:8000` di browser (atau akses `/login` untuk masuk ke Dashboard Admin & Staff).
 
 > **Akses dari HP via Ngrok:** Jalankan `ngrok http 8000` (atau `ngrok http --host-header=washflow.test 80` jika memakai Virtual Host Laragon). Dukungan *reverse proxy* HTTPS (`trustProxies` dan `URL::forceScheme('https')`) sudah dikonfigurasi agar aset, sesi login, dan *live polling* tetap berjalan di perangkat mobile.
 
 ---
 
-## Akun Default & Data Demo (`DatabaseSeeder`)
+## Akun Default (`DatabaseSeeder`)
 
-Perintah `php artisan migrate --seed` menjalankan seluruh seeder (Role, Kategori Kendaraan, Paket & Layanan, Paket Membership, Pengaturan Sistem, Akun Demo, dan Data Operasional). Seluruh akun default di `UserAndCustomerSeeder` menggunakan password **`password`**:
+Perintah `php artisan migrate --seed` mengisi data master aplikasi (Role, Kategori Kendaraan, Paket & Layanan, Paket Membership, dan Pengaturan Sistem) serta **hanya satu akun Administrator default**:
 
-### Akun Internal & Manajemen (`/admin/dashboard`)
-| Peran | Nama | Email | Password |
-| :--- | :--- | :--- | :--- |
-| Administrator | Administrator Utama | `admin@washflow.test` | `password` |
-| Kasir / Operator | Rina - Kasir Front Office | `kasir@washflow.test` | `password` |
-| Petugas Cuci | Budi Santoso (Bay 1) | `budi.petugas@washflow.test` | `password` |
-| Petugas Cuci | Agus Pratama (Bay 2) | `agus.petugas@washflow.test` | `password` |
-| Owner / Pimpinan | H. Hartono | `owner@washflow.test` | `password` |
+| Peran | Nama | Email | Password | Akses |
+| :--- | :--- | :--- | :--- | :--- |
+| Administrator | Administrator Utama | `admin@washflow.test` | `password` | `/login` → `/admin/dashboard` |
 
-### Akun Pelanggan Demo (`/customer/dashboard`)
-| Nama | Email | No. HP | Keterangan |
-| :--- | :--- | :--- | :--- |
-| Hendra Wijaya | `hendra.customer@washflow.test` | `081288881111` | Member Sultan Aktif (VIP Fast-Track) |
-| Siti Rahma | `siti.customer@washflow.test` | `081299992222` | Member Super Hemat + 1 Kupon Reward |
-| Dani Kusuma | `dani.customer@washflow.test` | `081377773333` | Pelanggan Reguler (4/5 Stamp Loyalitas) |
+- **Manajemen Akun Staff:** Akun operasional lainnya (**Kasir / Operator**, **Petugas Cuci**, maupun **Owner / Pimpinan**) tidak dibuat secara otomatis dan dapat ditambahkan langsung oleh Administrator melalui menu **User & Role** (`/admin/users`).
+- **Registrasi Publik Dinonaktifkan:** Rute `/register` diarahkan ke `/login` (**Portal Admin & Staff**); pelanggan umum mengakses layanan, booking online, dan *live tracking* langsung dari halaman utama tanpa perlu login.
 
-> Segera ubah kata sandi akun Administrator dan staff sebelum aplikasi digunakan di lingkungan produksi.
+> **Keamanan:** Segera ubah kata sandi akun `admin@washflow.test` sebelum aplikasi digunakan di lingkungan produksi.
 
 ---
 
